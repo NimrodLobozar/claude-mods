@@ -41,7 +41,9 @@
     "founder-skill@founder-skill": true,
     "claude-mem@thedotmack": false,
     "napkin@claude-mods": true,
-    "design-md@claude-mods": true
+    "design-md@claude-mods": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "design-bridge@claude-mods": true
   },
   "extraKnownMarketplaces": {
     "claude-mods": {
@@ -66,6 +68,12 @@
       "source": {
         "source": "github",
         "repo": "thedotmack/claude-mem"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
       }
     }
   },
