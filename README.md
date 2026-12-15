@@ -64,7 +64,7 @@ Put the mod in its own folder (`<mod>/.claude-plugin/plugin.json`, `<mod>/hooks/
 
 `settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.
 
-A `SessionStart` hook in those settings runs `settings/sync-settings.cjs` at the start of every new session. It pulls this repo and then:
+A `SessionStart` hook in those settings runs `settings/sync-settings.cjs` whenever a session starts or resumes. It pulls this repo and then:
 
 - pushes your local file if only it changed since the last sync,
 - copies the repo's file over yours (old one kept as `settings.json.bak`) if only the repo changed,
