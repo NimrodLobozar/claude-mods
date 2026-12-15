@@ -1,11 +1,11 @@
 ---
 name: launch-check
-description: Pre-launch security audit of a web app against 27 checks (auth, secrets, injection, XSS, CSRF, CORS, CSP, cookies, rate limits, uploads, server-side validation, exposed files, git history, debug mode, dependencies), then fixes what fails, tests the fixes and reports. Use before launching or deploying an app, especially a vibe-coded one, or when the user says "launch check", "shield", "security checklist", "is my app safe to launch", "harden my app".
+description: Pre-launch audit of a web app against 34 checks: security (auth, secrets, injection, XSS, CSRF, CORS, CSP, cookies, rate limits, uploads, server-side validation, exposed files, directory listing, git history, debug mode, test accounts, dependencies) and reliability/performance (timeouts on external calls, background jobs, pagination, modern image formats, loading states), then fixes what fails, tests the fixes and reports. Use before launching or deploying an app, especially a vibe-coded one, or when the user says "launch check", "shield", "security checklist", "is my app safe to launch", "harden my app".
 ---
 
 # Launch check
 
-Audit the app in the current project against the 27 checks below, fix what fails, test every fix, and end with a report. Work from the code, not from assumptions.
+Audit the app in the current project against the 34 checks below, fix what fails, test every fix, and end with a report. Work from the code, not from assumptions.
 
 ## 1. Map the app first
 
@@ -16,7 +16,7 @@ Before checking anything, find out:
 
 If the project is not a web app with a backend, say which checks don't apply instead of forcing them.
 
-## 2. The 27 checks
+## 2. The 34 checks
 
 For each check record: **pass**, **fail**, **n/a** (and why), or **can't tell** (what would settle it, e.g. a hosting setting outside the repo). Cite evidence as `file:line`.
 
@@ -56,6 +56,15 @@ For each check record: **pass**, **fail**, **n/a** (and why), or **can't tell** 
 25. **Security headers** beyond CSP: `X-Content-Type-Options: nosniff`, `Referrer-Policy`, frame protection (`frame-ancestors` or `X-Frame-Options`).
 26. **Error and access logging** exists for the server, without logging passwords, tokens or full card data.
 27. **Automated security review.** Run Claude Code's `/security-review` (or equivalent) on the changes and fold its findings in.
+28. **Directory listing off.** Folders like `/uploads/` or `/static/` return 403/404, not a file index (web server, static host or framework config).
+29. **Test accounts, seed data and debug flags removed** from production: no `test@example.com`/admin demo users, default passwords, `DEBUG_FLAG=true`-style feature flags, backdoor routes or fixture data shipped or seeded in prod.
+
+**Reliability and performance**
+30. **Timeouts on every external call** (payment, email, AI and other third-party APIs, webhooks, DB): explicit timeout, sensible retry with backoff where safe, and a clear error or fallback instead of a request that hangs.
+31. **Slow work off the request.** Sending emails, generating files/images, AI calls, imports and other long tasks run in a background queue or job (with retries), and the request returns quickly.
+32. **Long lists paginated.** Every list endpoint and page that can grow (orders, users, posts, search results) is paginated or limited on the server, never "select all".
+33. **Images in a modern format** (WebP/AVIF), sized for their display, compressed and lazy-loaded below the fold (e.g. the framework's image component).
+34. **Loading states.** Pages and components that wait on data show a skeleton or placeholder (and an error state), not a blank screen or layout jump.
 
 ## 3. Fix
 
@@ -71,8 +80,9 @@ For each fix, show it works: run the existing tests, add a focused test where th
 
 End with:
 - A table: `# | check | result (pass / fixed / fail / n/a / can't tell) | evidence or fix (file:line)`.
-- A score line: `X/27 passing` (n/a counts as passing; say how many were n/a).
+- A score line: `X/34 passing` (n/a counts as passing; say how many were n/a).
 - **Manual steps for the user**: key rotations, hosting settings, provider dashboard changes, anything you couldn't do.
 - Anything you couldn't verify.
+- One closing line: this is a starting list, not a promise the app is safe or bug-free.
 
 Keep the report plain: one line per check, no padding.

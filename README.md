@@ -62,7 +62,7 @@ Put the mod in its own folder (`<mod>/.claude-plugin/plugin.json`, `<mod>/hooks/
 
 ## shield
 
-Two parts. **Always on:** a `SessionStart`/`SubagentStart` hook (`shield/hooks/secure-rules.js`) loads short secure-coding rules into every session and subagent, so new code follows them while it is written (about 500 tokens per session). **Before launch:** a skill (`/shield:launch-check`) that audits a web app before launch against 27 security checks (sign-in, password hashing, row-level access, secrets in the client or git history, injection, XSS, CSRF, CORS, CSP, cookies, rate limits, uploads, server-side validation, exposed files, debug mode, dependencies), fixes what fails, tests the fixes and ends with a pass/fail report plus the manual steps left for you.
+Two parts. **Always on:** a `SessionStart`/`SubagentStart` hook (`shield/hooks/secure-rules.js`) loads short secure-coding rules into every session and subagent, so new code follows them while it is written (about 650 tokens per session). **Before launch:** a skill (`/shield:launch-check`) that audits a web app before launch against 34 checks: security (sign-in, password hashing, row-level access, secrets in the client or git history, injection, XSS, CSRF, CORS, CSP, cookies, rate limits, uploads, server-side validation, exposed files, directory listing, debug mode, test accounts, dependencies) and reliability/performance (timeouts, background jobs, pagination, modern images, loading states), fixes what fails, tests the fixes and ends with a pass/fail report plus the manual steps left for you.
 
 ## seo-ready
 

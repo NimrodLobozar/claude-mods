@@ -17,7 +17,7 @@
     {
       "name": "shield",
       "source": "./shield",
-      "description": "Pre-launch security check: audits a web app against 27 checks, fixes what fails, tests the fixes and reports"
+      "description": "Pre-launch security check: audits a web app against 34 checks (security, reliability, performance), fixes what fails, tests the fixes and reports"
     },
     {
       "name": "seo-ready",
