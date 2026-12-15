@@ -1,5 +1,26 @@
 // legal-ready: SessionStart / SubagentStart hook. Adds rules against 6 common
 // legal traps to Claude's context so they are avoided while code is written.
+// Only add the rules in a code project: the session folder (or a parent below
+// the home folder) holds a project manifest or an index.html.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const MARKERS = new Set(['package.json', 'deno.json', 'pyproject.toml', 'requirements.txt', 'setup.py', 'Pipfile',
+  'go.mod', 'Cargo.toml', 'Gemfile', 'composer.json', 'pom.xml', 'build.gradle', 'build.gradle.kts',
+  'pubspec.yaml', 'mix.exs', 'Package.swift', 'index.html', 'wp-config.php', 'theme.liquid']);
+function inCodeProject() {
+  let dir;
+  try { dir = JSON.parse(fs.readFileSync(0, 'utf8')).cwd; } catch {}
+  const home = path.resolve(os.homedir());
+  for (let d = path.resolve(dir || process.cwd()); d !== home; d = path.dirname(d)) {
+    try {
+      if (fs.readdirSync(d).some((n) => MARKERS.has(n) || /\.(csproj|fsproj|sln)$/.test(n))) return true;
+    } catch {}
+    if (path.dirname(d) === d) break;
+  }
+  return false;
+}
+
 const event = process.argv.includes('subagent') ? 'SubagentStart' : 'SessionStart';
 
 const rules = `LEGAL-READY rules (always on). Apply these whenever you build or change sign-up, third-party scripts, emails, checkout or user uploads in an app, without being asked. Mention one only when you deviate or the user must act; note once that it is not legal advice when it matters.
@@ -11,6 +32,6 @@ const rules = `LEGAL-READY rules (always on). Apply these whenever you build or 
 - User uploads/posts: a "report content" option, a takedown/copyright page with contact details, and a way to remove content fast. Remind the user to register a DMCA agent (US) themselves.
 Before an app launches, suggest /legal-ready:legal-check for the full check and manual steps.`;
 
-process.stdout.write(JSON.stringify({
+if (inCodeProject()) process.stdout.write(JSON.stringify({
   hookSpecificOutput: { hookEventName: event, additionalContext: rules },
 }));

@@ -1,5 +1,26 @@
 // seo-ready: SessionStart / SubagentStart hook. Adds technical-SEO rules to
 // Claude's context so public websites are built search-ready from the start.
+// Only add the rules in a code project: the session folder (or a parent below
+// the home folder) holds a project manifest or an index.html.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const MARKERS = new Set(['package.json', 'deno.json', 'pyproject.toml', 'requirements.txt', 'setup.py', 'Pipfile',
+  'go.mod', 'Cargo.toml', 'Gemfile', 'composer.json', 'pom.xml', 'build.gradle', 'build.gradle.kts',
+  'pubspec.yaml', 'mix.exs', 'Package.swift', 'index.html', 'wp-config.php', 'theme.liquid']);
+function inCodeProject() {
+  let dir;
+  try { dir = JSON.parse(fs.readFileSync(0, 'utf8')).cwd; } catch {}
+  const home = path.resolve(os.homedir());
+  for (let d = path.resolve(dir || process.cwd()); d !== home; d = path.dirname(d)) {
+    try {
+      if (fs.readdirSync(d).some((n) => MARKERS.has(n) || /\.(csproj|fsproj|sln)$/.test(n))) return true;
+    } catch {}
+    if (path.dirname(d) === d) break;
+  }
+  return false;
+}
+
 const event = process.argv.includes('subagent') ? 'SubagentStart' : 'SessionStart';
 
 const rules = `SEO-READY rules (always on). Apply these whenever you build or change a public website's pages, routing, layout or head tags, without being asked. Skip them for apps behind login, APIs and internal tools. Mention a rule only when you deviate from it or the user must act.
@@ -12,6 +33,6 @@ const rules = `SEO-READY rules (always on). Apply these whenever you build or ch
 - Images: descriptive alt text, sized and lazy-loaded below the fold. Don't add llms.txt for SEO; Google ignores it.
 Before a site launches, suggest /seo-ready:seo-check for the full 10-step check and the manual steps (Search Console, sitemap submission).`;
 
-process.stdout.write(JSON.stringify({
+if (inCodeProject()) process.stdout.write(JSON.stringify({
   hookSpecificOutput: { hookEventName: event, additionalContext: rules },
 }));
