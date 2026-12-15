@@ -72,6 +72,10 @@ Two parts, like shield. **Always on:** a `SessionStart`/`SubagentStart` hook (`s
 
 `/cv-ready:ats-check` reads a CV the way an applicant tracking system does: whether two columns get mixed, what is lost in photos, icons, tables, text boxes and headers, and which words from the job ad are missing or written differently (e.g. the ad asks for "Excel", the CV only says "ECDL"). Then it makes a one-column, plain-text version if you want, and checks that it reads cleanly. Answers in your language; never invents experience.
 
+## legal-ready
+
+`/legal-ready:legal-check` checks an app before launch for 6 legal traps that AI-built apps often have: no age gate at sign-up, Google Fonts loaded from Google's servers, session replay recording what users type, marketing emails without unsubscribe link or postal address, subscriptions without renewal terms next to the button, and user uploads without a takedown process (DMCA agent / EU notice-and-action). Covers both US and EU rules, fixes what lives in the code and lists the manual steps. Not legal advice.
+
 ## Synced settings
 
 `settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.

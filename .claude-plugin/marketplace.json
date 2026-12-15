@@ -28,6 +28,11 @@
       "name": "cv-ready",
       "source": "./cv-ready",
       "description": "Checks a CV the way an applicant tracking system (ATS) reads it, compares it with the job ad and makes an ATS-friendly version"
+    },
+    {
+      "name": "legal-ready",
+      "source": "./legal-ready",
+      "description": "Pre-launch check for 6 legal traps in AI-built apps (age gate, Google Fonts, session replay, marketing emails, subscription renewal terms, user uploads), US and EU rules; fixes the code and lists the manual steps. Not legal advice."
     }
   ]
 }
