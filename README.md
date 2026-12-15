@@ -59,3 +59,14 @@ node work-buddy/art/build.cjs
 ## Adding a mod
 
 Put the mod in its own folder (`<mod>/.claude-plugin/plugin.json`, `<mod>/hooks/...`) and add an entry to `.claude-plugin/marketplace.json` with `"source": "./<mod>"`.
+
+## Synced settings
+
+`settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings), shared between devices. It is public, so keep secrets out of it.
+
+```powershell
+# after changing settings on this device
+pwsh -File settings/sync-settings.ps1 push   # or: powershell -File ...
+# on another device (clone this repo first)
+pwsh -File settings/sync-settings.ps1 pull
+```
