@@ -1,0 +1,1 @@
+{ "name": "napkin", "version": "6.0.0", "description": "Keeps a per-repo runbook of Claude's recurring mistakes and fixes in .claude/napkin.md, so it stops repeating them. Skill by blader (MIT), packaged unchanged." }

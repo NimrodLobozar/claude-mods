@@ -80,6 +80,14 @@ Two parts, like shield. **Always on:** a `SessionStart`/`SubagentStart` hook (`l
 
 The shield, seo-ready and legal-ready hooks only add their rules when the session's folder, or a parent folder below your home folder, contains a project file: `package.json`, `deno.json`, `pyproject.toml`, `requirements.txt`, `setup.py`, `Pipfile`, `go.mod`, `Cargo.toml`, `Gemfile`, `composer.json`, `pom.xml`, `build.gradle(.kts)`, `pubspec.yaml`, `mix.exs`, `Package.swift`, `index.html`, `wp-config.php`, `theme.liquid`, or a `.csproj`/`.fsproj`/`.sln`. In other folders they add nothing. A brand-new empty folder gets the rules from the next session (or after `/clear`) once the first project file exists.
 
+## napkin
+
+The [napkin](https://github.com/blader/napkin) skill by blader (MIT, see `napkin/LICENSE`), packaged here unchanged because the original repo has no plugin manifest. Claude keeps a curated runbook of recurring mistakes and their fixes in each repo's `.claude/napkin.md` and reads it at the start of work, so it stops making the same mistake twice. Commit or gitignore that file as you prefer.
+
+## design-md
+
+`/design-md:design-md` builds a site in the style of a well-known product (Notion, Linear, Vercel, Stripe and about 130 more). It downloads the matching `DESIGN.md` from [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) into the project and builds from its colors, type, spacing and component rules, using your own name, text and images instead of the brand's.
+
 ## Synced settings
 
 `settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.

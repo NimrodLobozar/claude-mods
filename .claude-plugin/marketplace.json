@@ -33,6 +33,16 @@
       "name": "legal-ready",
       "source": "./legal-ready",
       "description": "Pre-launch check for 6 legal traps in AI-built apps (age gate, Google Fonts, session replay, marketing emails, subscription renewal terms, user uploads), US and EU rules; fixes the code and lists the manual steps. Not legal advice."
+    },
+    {
+      "name": "napkin",
+      "source": "./napkin",
+      "description": "Keeps a per-repo runbook of Claude's recurring mistakes and fixes so it stops repeating them (skill by blader, MIT)"
+    },
+    {
+      "name": "design-md",
+      "source": "./design-md",
+      "description": "Builds a site in the style of Notion, Linear, Vercel, Stripe and 130 more brands using DESIGN.md files from VoltAgent/awesome-design-md"
     }
   ]
 }
