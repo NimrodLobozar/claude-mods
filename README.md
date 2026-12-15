@@ -60,6 +60,10 @@ node work-buddy/art/build.cjs
 
 Put the mod in its own folder (`<mod>/.claude-plugin/plugin.json`, `<mod>/hooks/...`) and add an entry to `.claude-plugin/marketplace.json` with `"source": "./<mod>"`.
 
+## shield
+
+A skill (`/shield:launch-check`) that audits a web app before launch against 27 security checks (sign-in, password hashing, row-level access, secrets in the client or git history, injection, XSS, CSRF, CORS, CSP, cookies, rate limits, uploads, server-side validation, exposed files, debug mode, dependencies), fixes what fails, tests the fixes and ends with a pass/fail report plus the manual steps left for you.
+
 ## Synced settings
 
 `settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.

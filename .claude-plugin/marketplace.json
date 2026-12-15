@@ -1,6 +1,8 @@
 {
   "name": "claude-mods",
-  "owner": { "name": "NimrodLobozar" },
+  "owner": {
+    "name": "NimrodLobozar"
+  },
   "plugins": [
     {
       "name": "usage-timer",
@@ -11,6 +13,11 @@
       "name": "work-buddy",
       "source": "./work-buddy",
       "description": "An animated character in the usage-timer pane that shows whether Claude is working, waiting or resting"
+    },
+    {
+      "name": "shield",
+      "source": "./shield",
+      "description": "Pre-launch security check: audits a web app against 27 checks, fixes what fails, tests the fixes and reports"
     }
   ]
 }
