@@ -37,7 +37,11 @@
     "shield@claude-mods": true,
     "seo-ready@claude-mods": true,
     "cv-ready@claude-mods": true,
-    "legal-ready@claude-mods": true
+    "legal-ready@claude-mods": true,
+    "founder-skill@founder-skill": true,
+    "claude-mem@thedotmack": true,
+    "napkin@claude-mods": true,
+    "design-md@claude-mods": true
   },
   "extraKnownMarketplaces": {
     "claude-mods": {
@@ -50,6 +54,18 @@
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "founder-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/founder-skill"
+      }
+    },
+    "thedotmack": {
+      "source": {
+        "source": "github",
+        "repo": "thedotmack/claude-mem"
       }
     }
   },
