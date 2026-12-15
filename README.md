@@ -62,11 +62,19 @@ Put the mod in its own folder (`<mod>/.claude-plugin/plugin.json`, `<mod>/hooks/
 
 ## Synced settings
 
-`settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings), shared between devices. It is public, so keep secrets out of it.
+`settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.
 
-```powershell
-# after changing settings on this device
-pwsh -File settings/sync-settings.ps1 push   # or: powershell -File ...
-# on another device (clone this repo first)
-pwsh -File settings/sync-settings.ps1 pull
+A `SessionStart` hook in those settings runs `settings/sync-settings.cjs` at the start of every new session. It pulls this repo and then:
+
+- pushes your local file if only it changed since the last sync,
+- copies the repo's file over yours (old one kept as `settings.json.bak`) if only the repo changed,
+- does nothing and says so if both changed. Settle it by hand with `push` or `pull`.
+
+Settings pulled at session start take full effect in the next session. Needs Node and git.
+
+New device (once):
+
+```bash
+git clone https://github.com/NimrodLobozar/claude-mods.git ~/claude-mods
+node ~/claude-mods/settings/sync-settings.cjs pull
 ```
