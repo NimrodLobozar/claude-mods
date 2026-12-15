@@ -74,7 +74,7 @@ Two parts, like shield. **Always on:** a `SessionStart`/`SubagentStart` hook (`s
 
 ## legal-ready
 
-`/legal-ready:legal-check` checks an app before launch for 6 legal traps that AI-built apps often have: no age gate at sign-up, Google Fonts loaded from Google's servers, session replay recording what users type, marketing emails without unsubscribe link or postal address, subscriptions without renewal terms next to the button, and user uploads without a takedown process (DMCA agent / EU notice-and-action). Covers both US and EU rules, fixes what lives in the code and lists the manual steps. Not legal advice.
+Two parts, like shield. **Always on:** a `SessionStart`/`SubagentStart` hook (`legal-ready/hooks/legal-rules.js`) loads rules so new sign-ups, fonts, trackers, emails, checkouts and uploads avoid these traps while the code is written (about 400 tokens per session). **Before launch:** `/legal-ready:legal-check` checks an app for 6 legal traps that AI-built apps often have: no age gate at sign-up, Google Fonts loaded from Google's servers, session replay recording what users type, marketing emails without unsubscribe link or postal address, subscriptions without renewal terms next to the button, and user uploads without a takedown process (DMCA agent / EU notice-and-action). Covers both US and EU rules, fixes what lives in the code and lists the manual steps. Not legal advice.
 
 ## Synced settings
 
