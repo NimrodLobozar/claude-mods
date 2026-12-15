@@ -1,0 +1,1 @@
+{ "name": "cv-ready", "version": "0.1.0", "description": "Checks a CV the way an applicant tracking system (ATS) reads it, compares it with the job ad and makes an ATS-friendly version" }

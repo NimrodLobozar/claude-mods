@@ -23,6 +23,11 @@
       "name": "seo-ready",
       "source": "./seo-ready",
       "description": "Technical SEO for websites: rules applied while pages are built, plus a 10-step launch check that fixes what it can and lists the manual steps"
+    },
+    {
+      "name": "cv-ready",
+      "source": "./cv-ready",
+      "description": "Checks a CV the way an applicant tracking system (ATS) reads it, compares it with the job ad and makes an ATS-friendly version"
     }
   ]
 }

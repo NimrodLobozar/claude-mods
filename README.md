@@ -68,6 +68,10 @@ Two parts. **Always on:** a `SessionStart`/`SubagentStart` hook (`shield/hooks/s
 
 Two parts, like shield. **Always on:** a `SessionStart`/`SubagentStart` hook (`seo-ready/hooks/seo-rules.js`) loads technical-SEO rules (titles, canonicals, mobile, robots.txt, sitemap, internal links, JSON-LD) so public websites are built search-ready (about 450 tokens per session). **Before launch:** `/seo-ready:seo-check` checks the site against 10 steps (brand name and canonical host, mobile first, HTTPS without pop-up walls, robots.txt and AI crawlers, sitemap, internal links, Product and Organization structured data, original content, Search Console), fixes what lives in the code and lists the manual steps.
 
+## cv-ready
+
+`/cv-ready:ats-check` reads a CV the way an applicant tracking system does: whether two columns get mixed, what is lost in photos, icons, tables, text boxes and headers, and which words from the job ad are missing or written differently (e.g. the ad asks for "Excel", the CV only says "ECDL"). Then it makes a one-column, plain-text version if you want, and checks that it reads cleanly. Answers in your language; never invents experience.
+
 ## Synced settings
 
 `settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.
