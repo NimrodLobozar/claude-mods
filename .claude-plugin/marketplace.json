@@ -18,6 +18,11 @@
       "name": "shield",
       "source": "./shield",
       "description": "Pre-launch security check: audits a web app against 27 checks, fixes what fails, tests the fixes and reports"
+    },
+    {
+      "name": "seo-ready",
+      "source": "./seo-ready",
+      "description": "Technical SEO for websites: rules applied while pages are built, plus a 10-step launch check that fixes what it can and lists the manual steps"
     }
   ]
 }

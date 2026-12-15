@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [{ "type": "command", "command": "node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/seo-rules.js", "timeout": 10 }]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [{ "type": "command", "command": "node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/seo-rules.js subagent", "timeout": 10 }]
+      }
+    ]
+  }
+}

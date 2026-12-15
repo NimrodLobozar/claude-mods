@@ -64,6 +64,10 @@ Put the mod in its own folder (`<mod>/.claude-plugin/plugin.json`, `<mod>/hooks/
 
 Two parts. **Always on:** a `SessionStart`/`SubagentStart` hook (`shield/hooks/secure-rules.js`) loads short secure-coding rules into every session and subagent, so new code follows them while it is written (about 500 tokens per session). **Before launch:** a skill (`/shield:launch-check`) that audits a web app before launch against 27 security checks (sign-in, password hashing, row-level access, secrets in the client or git history, injection, XSS, CSRF, CORS, CSP, cookies, rate limits, uploads, server-side validation, exposed files, debug mode, dependencies), fixes what fails, tests the fixes and ends with a pass/fail report plus the manual steps left for you.
 
+## seo-ready
+
+Two parts, like shield. **Always on:** a `SessionStart`/`SubagentStart` hook (`seo-ready/hooks/seo-rules.js`) loads technical-SEO rules (titles, canonicals, mobile, robots.txt, sitemap, internal links, JSON-LD) so public websites are built search-ready (about 450 tokens per session). **Before launch:** `/seo-ready:seo-check` checks the site against 10 steps (brand name and canonical host, mobile first, HTTPS without pop-up walls, robots.txt and AI crawlers, sitemap, internal links, Product and Organization structured data, original content, Search Console), fixes what lives in the code and lists the manual steps.
+
 ## Synced settings
 
 `settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.
