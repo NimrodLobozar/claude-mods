@@ -33,7 +33,8 @@
     "postiz@synced": false,
     "usage-timer@claude-mods": false,
     "work-buddy@claude-mods": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "shield@claude-mods": true
   },
   "extraKnownMarketplaces": {
     "claude-mods": {
