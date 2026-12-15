@@ -43,6 +43,11 @@
       "name": "design-md",
       "source": "./design-md",
       "description": "Builds a site in the style of Notion, Linear, Vercel, Stripe and 130 more brands using DESIGN.md files from VoltAgent/awesome-design-md"
+    },
+    {
+      "name": "design-bridge",
+      "source": "./design-bridge",
+      "description": "Makes the design skills and artifact pages, decks and dashboards use UI/UX Pro Max (needs the ui-ux-pro-max plugin)"
     }
   ]
 }

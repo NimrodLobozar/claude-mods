@@ -88,6 +88,10 @@ The [napkin](https://github.com/blader/napkin) skill by blader (MIT, see `napkin
 
 `/design-md:design-md` builds a site in the style of a well-known product (Notion, Linear, Vercel, Stripe and about 130 more). It downloads the matching `DESIGN.md` from [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) into the project and builds from its colors, type, spacing and component rules, using your own name, text and images instead of the brand's.
 
+## design-bridge
+
+Connects [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (install it separately: `claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill`) to the rest of the design work. A `SessionStart`/`SubagentStart` hook (`design-bridge/hooks/bridge.js`, about 400 tokens) tells Claude to run UI/UX Pro Max's design-system search when a design skill is used (`design:*`, `design-md`, or its own design/slides/brand/banner skills) or when it builds a page, design, deck or dashboard as an artifact, and to check the result against its UX priority list and pre-delivery checklist. A brand `DESIGN.md`, your own brand or an existing design system wins over the search result. The hook loads in every folder, since artifacts are made anywhere, and adds nothing if UI/UX Pro Max isn't installed. UI/UX Pro Max's search tool needs Python 3.
+
 ## Synced settings
 
 `settings/settings.json` is a copy of `~/.claude/settings.json` (plugins, marketplaces, model settings, hooks), shared between devices. It is public, so keep secrets out of it.
