@@ -2,6 +2,20 @@
   "permissions": {
     "defaultMode": "auto"
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('path').join(require('os').homedir(),'claude-mods','settings','sync-settings.cjs');if(require('fs').existsSync(f))require(f)\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "small-business@synced": false,
     "sales@synced": false,
