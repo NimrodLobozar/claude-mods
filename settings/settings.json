@@ -36,7 +36,8 @@
     "ponytail@ponytail": true,
     "shield@claude-mods": true,
     "seo-ready@claude-mods": true,
-    "cv-ready@claude-mods": true
+    "cv-ready@claude-mods": true,
+    "legal-ready@claude-mods": true
   },
   "extraKnownMarketplaces": {
     "claude-mods": {
