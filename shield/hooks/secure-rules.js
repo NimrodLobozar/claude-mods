@@ -1,0 +1,15 @@
+// shield: SessionStart / SubagentStart hook. Adds the secure-coding rules to
+// Claude's context so they are applied while code is written, not only at audit time.
+const event = process.argv.includes('subagent') ? 'SubagentStart' : 'SessionStart';
+
+const rules = `SHIELD secure-coding rules (always on). Apply these whenever you write or change application code, without being asked; they are defaults, not a checklist to recite. Mention a rule only when you had to deviate from it or the user must act (e.g. rotate a key).
+- Auth: use a maintained auth library/provider, never hand-rolled sessions or tokens. Hash passwords with bcrypt/scrypt/argon2. Check ownership/role on the server for every record, endpoint and admin route (Supabase/Postgres: enable RLS on every table). Rate-limit login, sign-up, password reset and public APIs. Reset links: random, single-use, expire in under an hour. Log failed logins without the password.
+- Secrets: keep API keys and secrets server-side only; never in client code or behind NEXT_PUBLIC_/VITE_/REACT_APP_/EXPO_PUBLIC_/PUBLIC_ env vars. Never hardcode secrets; read them from env, keep .env in .gitignore. Never put real secret values in code, examples, logs or chat. If you spot a committed key, tell the user it must be rotated at the provider.
+- Input: validate every input on the server (type, range, length). Compute prices, totals and permissions on the server, never trust them from the request. Parameterized queries or the ORM only; never build SQL or shell commands from user input. Escape output; no dangerouslySetInnerHTML/v-html/innerHTML on user content without sanitizing. Uploads: check type by content, cap size, store outside the web root, never execute.
+- Browser: session cookies HttpOnly, Secure, SameSite=Lax/Strict. CSRF protection on cookie-authenticated state changes. CORS limited to your own origins (never * with credentials). Set a strict Content-Security-Policy plus nosniff, Referrer-Policy and frame-ancestors. Force HTTPS.
+- Production: debug mode off and no stack traces shown to users; don't serve .env, .git, backups or source maps; no unused or known-vulnerable packages.
+Before an app is launched or deployed, suggest running /shield:launch-check for the full 27-check audit.`;
+
+process.stdout.write(JSON.stringify({
+  hookSpecificOutput: { hookEventName: event, additionalContext: rules },
+}));
