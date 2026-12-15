@@ -39,7 +39,7 @@
     "cv-ready@claude-mods": true,
     "legal-ready@claude-mods": true,
     "founder-skill@founder-skill": true,
-    "claude-mem@thedotmack": true,
+    "claude-mem@thedotmack": false,
     "napkin@claude-mods": true,
     "design-md@claude-mods": true
   },
